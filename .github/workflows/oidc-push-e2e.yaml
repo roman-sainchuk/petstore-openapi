@@ -4,7 +4,7 @@ on:
   push:
     branches: [oidc-push-e2e, oidc-push-e2e-other]
   pull_request:
-    branches: [oidc-push-e2e-base]
+    branches: [oidc-push-e2e]
 
 jobs:
   oidc-token:
@@ -21,7 +21,7 @@ jobs:
           organization: org_01hprtaa657r9adm3c573a0dyc
           project: prj_01maxz56bhnre146dm06s7yscm
           domain: https://app.lab7.blueharvest.cloud
-          files: docs/petstore.yaml
+          files: Readme.md
           mountPath: /oidc
 
   no-id-token-permission:
@@ -37,7 +37,7 @@ jobs:
           organization: org_01hprtaa657r9adm3c573a0dyc
           project: prj_01maxz56bhnre146dm06s7yscm
           domain: https://app.lab7.blueharvest.cloud
-          files: docs/petstore.yaml
+          files: Readme.md
           mountPath: /no-token
 
   api-key:
@@ -54,7 +54,7 @@ jobs:
           organization: org_01hprtaa657r9adm3c573a0dyc
           project: prj_01maxz56bhnre146dm06s7yscm
           domain: https://app.lab7.blueharvest.cloud
-          files: docs/petstore.yaml
+          files: Readme.md
           mountPath: /api-key
         env:
           REDOCLY_AUTHORIZATION: ${{ secrets.LAB7_REDOCLY_API_KEY }}
