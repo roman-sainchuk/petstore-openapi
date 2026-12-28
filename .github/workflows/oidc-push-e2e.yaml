@@ -1,0 +1,60 @@
+name: Push action OIDC end-to-end test (lab7)
+
+on:
+  push:
+    branches: [oidc-push-e2e, oidc-push-e2e-other]
+  pull_request:
+    branches: [oidc-push-e2e-base]
+
+jobs:
+  oidc-token:
+    name: OIDC token, no API key
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      statuses: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: Redocly/reunite-push-action@a7597382713a04340e945acd2b720c8af4b0fda6
+        with:
+          organization: org_01hprtaa657r9adm3c573a0dyc
+          project: prj_01maxz56bhnre146dm06s7yscm
+          domain: https://app.lab7.blueharvest.cloud
+          files: docs/petstore.yaml
+          mountPath: /oidc
+
+  no-id-token-permission:
+    name: No API key and no id-token permission
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      statuses: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: Redocly/reunite-push-action@a7597382713a04340e945acd2b720c8af4b0fda6
+        with:
+          organization: org_01hprtaa657r9adm3c573a0dyc
+          project: prj_01maxz56bhnre146dm06s7yscm
+          domain: https://app.lab7.blueharvest.cloud
+          files: docs/petstore.yaml
+          mountPath: /no-token
+
+  api-key:
+    name: API key
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      statuses: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: Redocly/reunite-push-action@a7597382713a04340e945acd2b720c8af4b0fda6
+        with:
+          organization: org_01hprtaa657r9adm3c573a0dyc
+          project: prj_01maxz56bhnre146dm06s7yscm
+          domain: https://app.lab7.blueharvest.cloud
+          files: docs/petstore.yaml
+          mountPath: /api-key
+        env:
+          REDOCLY_AUTHORIZATION: ${{ secrets.LAB7_REDOCLY_API_KEY }}
